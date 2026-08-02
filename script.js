@@ -20,7 +20,9 @@ const ROWS = 15;
 const WORKDAYS_BACK = 10;
 const WORKDAYS_FWD = 5;
 const COMPLETED_WORKDAYS = 7;
-const STATS_KEY = "plan-stats"; // { "<YYYY-MM-DD>": completedCount } — persistent
+const STATS_KEY = "pdp-stats"; // { "<YYYY-MM-DD>": completedCount } — persistent
+// NOTE: keys are prefixed "pdp-" (Personal Daily Planner) so this app's
+// localStorage never collides with the work planner, which shares this origin.
 
 // --- Date helpers (local time) ----------------------------------------------
 function atMidnight(d) {
@@ -63,7 +65,7 @@ function dateFromKey(k) {
   return new Date(k + "T00:00:00");
 }
 function draftKeyOf(d) {
-  return `plan-draft:${keyOf(d)}`;
+  return `pdp-draft:${keyOf(d)}`;
 }
 
 const realToday = atMidnight(new Date());
@@ -80,8 +82,8 @@ function purgeOldDrafts() {
   const minKey = keyOf(minDate);
   for (let i = localStorage.length - 1; i >= 0; i--) {
     const k = localStorage.key(i);
-    if (k && k.startsWith("plan-draft:")) {
-      const dayKey = k.slice("plan-draft:".length);
+    if (k && k.startsWith("pdp-draft:")) {
+      const dayKey = k.slice("pdp-draft:".length);
       if (dayKey < minKey) localStorage.removeItem(k);
     }
   }
@@ -599,7 +601,7 @@ document.addEventListener("keydown", (e) => {
 
 // --- Future tasks (a standalone 10-row backlog, not tied to any day) ---------
 const FUTURE_ROWS = 10;
-const FUTURE_KEY = "plan-future";
+const FUTURE_KEY = "pdp-future";
 const futureBody = document.getElementById("futureBody");
 
 function loadFuture() {

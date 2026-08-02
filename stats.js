@@ -4,7 +4,7 @@
 // written by the planner whenever a day's completed set changes. We bucket those
 // daily counts into work weeks (Mon-start) and plot one line.
 
-const STATS_KEY = "plan-stats";
+const STATS_KEY = "pdp-stats"; // namespaced so it reads only this app's data
 const SVGNS = "http://www.w3.org/2000/svg";
 
 // Palette (single series — the title names it, so no legend).
