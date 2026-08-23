@@ -57,6 +57,31 @@ body {
   border-color: var(--accent);
 }
 
+/* --- Quick links bar --- */
+.linkbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.link-btn {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  background: var(--surface);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.link-btn:hover {
+  background: var(--header);
+  border-color: var(--accent);
+}
+
 /* --- Sign-in control + read-only state --- */
 .topbar-right {
   display: flex;
